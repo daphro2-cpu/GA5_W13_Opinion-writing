@@ -16,26 +16,39 @@ h1 {
 }
 .section {
     background: white;
-    padding: 15px;
+    padding: 20px;
     margin: 20px auto;
-    width: 80%;
+    width: 85%;
     border-radius: 15px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
-.box {
-    min-height: 120px;
-    border: 2px dashed #ccc;
-    margin: 10px;
-    padding: 10px;
-    border-radius: 10px;
+.drag-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 .drag {
-    padding: 8px;
+    padding: 10px 12px;
     background: #60a5fa;
     color: white;
-    margin: 5px;
-    border-radius: 8px;
+    margin: 6px;
+    border-radius: 10px;
     cursor: grab;
+    font-size: 14px;
+}
+.box-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+}
+.box {
+    width: 45%;
+    min-height: 180px;
+    border: 3px dashed #ccc;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 16px;
 }
 button {
     padding: 10px 15px;
@@ -66,7 +79,7 @@ button {
 <h2>Part 1: Reason or Detail?</h2>
 <p>Drag each sentence into the correct box.</p>
 
-<div id="items">
+<div class="drag-area" id="items">
     <div class="drag" draggable="true" data-type="reason">It shows strong feeling</div>
     <div class="drag" draggable="true" data-type="detail">The person looks scared</div>
     <div class="drag" draggable="true" data-type="reason">It has meaning</div>
@@ -77,7 +90,7 @@ button {
     <div class="drag" draggable="true" data-type="detail">The artist spent a long time on it</div>
 </div>
 
-<div style="display:flex;">
+<div class="box-container">
     <div class="box" id="reasonBox"><b>Reason</b></div>
     <div class="box" id="detailBox"><b>Detail</b></div>
 </div>
@@ -151,9 +164,9 @@ boxes.forEach(box => {
     });
 });
 
-// CHECK PART 1
+// CHECK PART 1 (always unlock)
 function checkPart1() {
-    let correct = true;
+
     let explanationHTML = "";
 
     document.querySelectorAll('.drag').forEach(el => {
@@ -175,7 +188,6 @@ function checkPart1() {
         if (el.dataset.type !== "reason") {
             el.style.border = "2px solid red";
             explanationHTML += `<p>❌ ${el.innerText} → ${explanations[el.innerText]}</p>`;
-            correct = false;
         } else {
             el.style.border = "2px solid green";
         }
@@ -185,7 +197,6 @@ function checkPart1() {
         if (el.dataset.type !== "detail") {
             el.style.border = "2px solid red";
             explanationHTML += `<p>❌ ${el.innerText} → ${explanations[el.innerText]}</p>`;
-            correct = false;
         } else {
             el.style.border = "2px solid green";
         }
@@ -193,20 +204,16 @@ function checkPart1() {
 
     document.getElementById("explanations").innerHTML = explanationHTML;
 
-    if (correct) {
-        document.getElementById("feedback1").innerText = "✅ Great! Move to Part 2";
-        document.getElementById("part2").classList.remove("hidden");
-    } else {
-        document.getElementById("feedback1").innerText = "❌ Fix the red answers below";
-    }
+    document.getElementById("feedback1").innerText = "👉 Check your answers and move on";
+    document.getElementById("part2").classList.remove("hidden");
 }
 
-// RESET PART 1
+// RESET
 function resetPart1() {
     location.reload();
 }
 
-// CHECK PART 2
+// PART 2 CHECK
 function checkPart2() {
     let correct = true;
 
@@ -220,7 +227,6 @@ function checkPart2() {
         correct ? "🎉 Excellent!" : "❌ Try again!";
 }
 
-// RESET PART 2
 function resetPart2() {
     document.getElementById("feedback2").innerText = "";
     document.querySelectorAll("select").forEach(s => s.value = "");
