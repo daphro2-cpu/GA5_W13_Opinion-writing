@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GA5 Art Writing Practice</title>
+
+<style>
+body {
+    font-family: "Century Gothic", sans-serif;
+    background: #f4f7fb;
+    margin: 0;
+    padding: 20px;
+}
+h1 {
+    text-align: center;
+}
+.section {
+    background: white;
+    padding: 15px;
+    margin: 20px auto;
+    width: 80%;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.box {
+    min-height: 120px;
+    border: 2px dashed #ccc;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 10px;
+}
+.drag {
+    padding: 8px;
+    background: #60a5fa;
+    color: white;
+    margin: 5px;
+    border-radius: 8px;
+    cursor: grab;
+}
+button {
+    padding: 10px 15px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+}
+.hidden {
+    display: none;
+}
+.feedback {
+    margin-top: 10px;
+    font-size: 14px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🎨 Art Writing Practice</h1>
+
+<!-- PART 1 -->
+<div class="section">
+<h2>Part 1: Reason or Detail?</h2>
+<p>Drag each sentence into the correct box.</p>
+
+<div id="items">
+    <div class="drag" draggable="true" data-type="reason">It shows strong feeling</div>
+    <div class="drag" draggable="true" data-type="detail">The person looks scared</div>
+    <div class="drag" draggable="true" data-type="reason">It has meaning</div>
+    <div class="drag" draggable="true" data-type="detail">It shows people feel fear</div>
+    <div class="drag" draggable="true" data-type="reason">It shows skill</div>
+    <div class="drag" draggable="true" data-type="detail">The artist used detailed lines</div>
+    <div class="drag" draggable="true" data-type="reason">It took effort</div>
+    <div class="drag" draggable="true" data-type="detail">The artist spent a long time on it</div>
+</div>
+
+<div style="display:flex;">
+    <div class="box" id="reasonBox"><b>Reason</b></div>
+    <div class="box" id="detailBox"><b>Detail</b></div>
+</div>
+
+<button onclick="checkPart1()">Check</button>
+<button onclick="resetPart1()">Reset</button>
+
+<div id="feedback1" class="feedback"></div>
+<div id="explanations"></div>
+
+</div>
+
+<!-- PART 2 -->
+<div class="section hidden" id="part2">
+<h2>Part 2: Match Reason + Detail</h2>
+
+<p>1. It shows feeling</p>
+<select id="q1">
+<option value="">Choose</option>
+<option value="correct">The person looks scared</option>
+<option>It is colorful</option>
+</select>
+
+<p>2. It has meaning</p>
+<select id="q2">
+<option value="">Choose</option>
+<option value="correct">It shows people feel fear</option>
+<option>It is big</option>
+</select>
+
+<p>3. It shows skill</p>
+<select id="q3">
+<option value="">Choose</option>
+<option value="correct">The artist used detailed lines</option>
+<option>It is messy</option>
+</select>
+
+<p>4. It took effort</p>
+<select id="q4">
+<option value="">Choose</option>
+<option value="correct">The artist spent a long time on it</option>
+<option>It is small</option>
+</select>
+
+<button onclick="checkPart2()">Check</button>
+<button onclick="resetPart2()">Reset</button>
+
+<p id="feedback2"></p>
+</div>
+
+<script>
+
+// DRAG MOVE (no duplicates)
+let drags = document.querySelectorAll('.drag');
+let boxes = document.querySelectorAll('.box');
+
+drags.forEach(drag => {
+    drag.addEventListener('dragstart', () => {
+        window.draggedItem = drag;
+    });
+});
+
+boxes.forEach(box => {
+    box.addEventListener('dragover', e => e.preventDefault());
+
+    box.addEventListener('drop', e => {
+        e.preventDefault();
+        if (window.draggedItem) {
+            box.appendChild(window.draggedItem);
+        }
+    });
+});
+
+// CHECK PART 1
+function checkPart1() {
+    let correct = true;
+    let explanationHTML = "";
+
+    document.querySelectorAll('.drag').forEach(el => {
+        el.style.border = "none";
+    });
+
+    const explanations = {
+        "It shows strong feeling": "Reason → tells WHY it is art",
+        "The person looks scared": "Detail → example of feeling",
+        "It has meaning": "Reason → main idea",
+        "It shows people feel fear": "Detail → explains meaning",
+        "It shows skill": "Reason → why it is art",
+        "The artist used detailed lines": "Detail → shows skill",
+        "It took effort": "Reason → why it is valuable",
+        "The artist spent a long time on it": "Detail → explains effort"
+    };
+
+    document.querySelectorAll('#reasonBox .drag').forEach(el => {
+        if (el.dataset.type !== "reason") {
+            el.style.border = "2px solid red";
+            explanationHTML += `<p>❌ ${el.innerText} → ${explanations[el.innerText]}</p>`;
+            correct = false;
+        } else {
+            el.style.border = "2px solid green";
+        }
+    });
+
+    document.querySelectorAll('#detailBox .drag').forEach(el => {
+        if (el.dataset.type !== "detail") {
+            el.style.border = "2px solid red";
+            explanationHTML += `<p>❌ ${el.innerText} → ${explanations[el.innerText]}</p>`;
+            correct = false;
+        } else {
+            el.style.border = "2px solid green";
+        }
+    });
+
+    document.getElementById("explanations").innerHTML = explanationHTML;
+
+    if (correct) {
+        document.getElementById("feedback1").innerText = "✅ Great! Move to Part 2";
+        document.getElementById("part2").classList.remove("hidden");
+    } else {
+        document.getElementById("feedback1").innerText = "❌ Fix the red answers below";
+    }
+}
+
+// RESET PART 1
+function resetPart1() {
+    location.reload();
+}
+
+// CHECK PART 2
+function checkPart2() {
+    let correct = true;
+
+    for (let i = 1; i <= 4; i++) {
+        if (document.getElementById("q" + i).value !== "correct") {
+            correct = false;
+        }
+    }
+
+    document.getElementById("feedback2").innerText =
+        correct ? "🎉 Excellent!" : "❌ Try again!";
+}
+
+// RESET PART 2
+function resetPart2() {
+    document.getElementById("feedback2").innerText = "";
+    document.querySelectorAll("select").forEach(s => s.value = "");
+}
+
+</script>
+
+</body>
+</html>
